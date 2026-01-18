@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <link rel="icon" type="image/png" href="favicon.png">
+    <link rel="apple-touch-icon" href="favicon.png">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portfolio | Aboussou Emmanuel - Développeur Web</title>
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* --- SYSTÈME DE DESIGN --- */
+        :root {
+            --primary: #3498db;
+            --primary-glow: rgba(52, 152, 219, 0.4);
+            --success: #2ecc71;
+            --whatsapp: #25D366;
+            --bg-dark: #0a0a0c;
+            --card-bg: rgba(255, 255, 255, 0.05);
+            --text-main: #ffffff;
+            --text-dim: #a0a0a8;
+            --transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            color: var(--text-main);
+            background-color: var(--bg-dark);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        /* --- ARRIÈRE-PLAN --- */
+        .bg-fixed {
+            position: fixed;
+            top: 0; left: 0; width: 100%; height: 100%;
+            background: linear-gradient(rgba(10, 10, 12, 0.85), rgba(10, 10, 12, 0.9)), 
+                        url('https://images.unsplash.com/photo-1550745165-9bc0b252726f?auto=format&fit=crop&q=80&w=2070') center/cover no-repeat;
+            z-index: -2;
+        }
+
+        /* --- NAVIGATION --- */
+        header {
+            position: fixed; top: 0; width: 100%; padding: 20px 8%;
+            display: flex; justify-content: space-between; align-items: center;
+            z-index: 1000; backdrop-filter: blur(12px); 
+            border-bottom: 1px solid rgba(255,255,255,0.05);
+            background: rgba(10, 10, 12, 0.7);
+        }
+
+        .logo { font-size: 1.5rem; font-weight: 800; letter-spacing: -1px; }
+        .logo span { color: var(--primary); }
+
+        nav ul { display: flex; list-style: none; gap: 35px; }
+        nav ul li a { text-decoration: none; color: var(--text-dim); font-size: 0.9rem; font-weight: 500; transition: var(--transition); }
+        nav ul li a:hover { color: var(--primary); }
+
+        /* --- HERO SECTION --- */
+        .hero { height: 100vh; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; padding: 0 10%; }
+        
+        .badge {
+            background: rgba(52, 152, 219, 0.1);
+            color: var(--primary);
+            padding: 6px 16px;
+            border-radius: 100px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            border: 1px solid var(--primary-glow);
+        }
+
+        .hero h1 { font-size: clamp(2.5rem, 8vw, 4.5rem); line-height: 1.1; margin-bottom: 25px; font-weight: 800; }
+        .hero h1 span { background: linear-gradient(90deg, #3498db, #a29bfe); -webkit-background-clip: text; -webkit-text-fill-color: transparent; }
+        .hero p { max-width: 650px; color: var(--text-dim); margin-bottom: 40px; font-size: 1.2rem; }
+
+        .hero-btns { display: flex; gap: 15px; flex-wrap: wrap; justify-content: center; }
+
+        /* --- BOUTONS --- */
+        .btn-send, .btn-cv {
+            padding: 16px 35px; border-radius: 12px; font-weight: 700; cursor: pointer;
+            transition: var(--transition); display: flex; justify-content: center; align-items: center; gap: 12px;
+            font-size: 1rem; text-decoration: none;
+        }
+
+        .btn-send { background: var(--primary); color: white; border: none; }
+        .btn-send:hover { background: #2980b9; transform: translateY(-3px); }
+
+        .btn-cv { 
+            background: rgba(255, 255, 255, 0.05); color: white; 
+            border: 1px solid rgba(255, 255, 255, 0.1); backdrop-filter: blur(5px);
+        }
+        .btn-cv:hover { background: rgba(255, 255, 255, 0.15); border-color: white; transform: translateY(-3px); }
+
+        /* --- SECTION PARCOURS (Timeline) --- */
+        .section-padding { padding: 100px 8%; }
+        .section-header { text-align: center; margin-bottom: 60px; }
+        .section-header h2 { font-size: 2.5rem; margin-bottom: 15px; }
+
+        .timeline { position: relative; max-width: 800px; margin: 0 auto; }
+        .timeline::before {
+            content: ''; position: absolute; left: 20px; top: 0; width: 2px;
+            height: 100%; background: rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item { position: relative; padding-left: 60px; margin-bottom: 40px; }
+        .timeline-item::after {
+            content: ''; position: absolute; left: 13px; top: 5px; width: 16px;
+            height: 16px; background: var(--primary); border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-glow);
+        }
+
+        .timeline-content {
+            background: var(--card-bg); padding: 30px; border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.05); transition: var(--transition);
+        }
+        .timeline-content:hover { border-color: var(--primary); transform: translateX(10px); }
+        .timeline-date { color: var(--primary); font-size: 0.9rem; font-weight: 700; display: block; margin-bottom: 10px; }
+
+        /* --- GRID PROJETS --- */
+        .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: 30px; }
+        .card { 
+            background: var(--card-bg); padding: 40px; border-radius: 28px; 
+            border: 1px solid rgba(255,255,255,0.05); transition: var(--transition);
+        }
+        .card:hover { transform: translateY(-12px); border-color: var(--primary); }
+        .card i { font-size: 2.5rem; color: var(--primary); margin-bottom: 25px; display: block; }
+
+        /* --- CONTACT --- */
+        .contact-container {
+            max-width: 800px; margin: 0 auto; background: var(--card-bg); 
+            padding: 50px; border-radius: 32px; border: 1px solid rgba(255,255,255,0.1);
+        }
+        .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; margin-bottom: 20px; }
+        .form-group { display: flex; flex-direction: column; gap: 8px; }
+        input, textarea {
+            width: 100%; padding: 16px; background: rgba(0,0,0,0.3); 
+            border: 1px solid rgba(255,255,255,0.1); border-radius: 12px; 
+            color: white; font-family: inherit; transition: var(--transition);
+        }
+        input:focus, textarea:focus { outline: none; border-color: var(--primary); }
+
+        #form-status { display: none; margin-top: 25px; padding: 15px; border-radius: 12px; text-align: center; }
+        #form-status.success { display: block; background: rgba(46, 204, 113, 0.15); color: var(--success); border: 1px solid var(--success); }
+
+        /* --- WHATSAPP --- */
+        .whatsapp-btn {
+            position: fixed; bottom: 35px; right: 35px; background: var(--whatsapp);
+            color: white; width: 65px; height: 65px; border-radius: 50%;
+            display: flex; align-items: center; justify-content: center;
+            font-size: 32px; text-decoration: none; z-index: 1000;
+            box-shadow: 0 15px 30px rgba(37, 211, 102, 0.3); transition: var(--transition);
+        }
+
+        footer { padding: 60px 0; text-align: center; color: var(--text-dim); border-top: 1px solid rgba(255,255,255,0.05); }
+
+        @media (max-width: 768px) {
+            header { padding: 15px 5%; }
+            nav { display: none; }
+            .form-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 2.8rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-fixed"></div>
+
+    <header>
+        <div class="logo">
+    <img src="logo-portfolio.png.png" alt="Logo" style="width: 40px; height: 40px; border-radius: 8px; vertical-align: middle; margin-right: 10px;">
+    Aboussou Emmanuel<span>.</span>
+       </div>
+        <nav>
+            <ul>
+                <li><a href="#projets">Services</a></li>
+                <li><a href="#parcours">Parcours</a></li>
+                <li><a href="#contact">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main>
+        <section class="hero">
+            <div class="badge">Disponible pour de nouveaux projets</div>
+            <h1>Façonnons votre <span>Présence Digitale</span></h1>
+            <p>Développeur web, j’aide les entreprises à générer plus de visibilité et de revenus grâce à des solutions web modernes et rentables.</p>
+            
+            <div class="hero-btns">
+                <a href="#contact" class="btn-send">Démarrer ici</a>
+                <a href="mon-cv.pdf" download="CV_Aboussou_Emmanuel.pdf" class="btn-cv">
+                    <i class="fas fa-download"></i> Mon CV (PDF)
+                </a>
+            </div>
+        </section>
+
+        <section id="projets" class="section-padding">
+            <div class="section-header">
+                <h2>Mes Services</h2>
+                <p style="color: var(--text-dim);">Une approche centrée sur le résultat.</p>
+            </div>
+            <div class="grid">
+                <div class="card">
+                    <i class="fas fa-code"></i>
+                    <h3>Développement Web</h3>
+                    <p>Sites vitrines et applications web optimisés pour le SEO et la performance.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-paint-brush"></i>
+                    <h3>Design UI/UX</h3>
+                    <p>Interfaces modernes pensées pour une expérience utilisateur fluide.</p>
+                </div>
+                <div class="card">
+                    <i class="fas fa-rocket"></i>
+                    <h3>Stratégie Digitale</h3>
+                    <p>Accompagnement pour booster votre visibilité et vos conversions en ligne.</p>
+                </div>
+            </div>
+        </section>
+
+        <section id="parcours" class="section-padding">
+            <div class="section-header">
+                <h2>Mon Parcours</h2>
+                <p style="color: var(--text-dim);">Expériences et formations.</p>
+            </div>
+            
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2023 - Présent</span>
+                        <h3>Développeur Web Freelance</h3>
+                        <p>Création de solutions sur mesure pour diverses entreprises locales et internationales.</p>
+                    </div>
+                </div>
+                <div class="timeline-item">
+                    <div class="timeline-content">
+                        <span class="timeline-date">2021 - 2023</span>
+                        <h3>Formation Expert Digital</h3>
+                        <p>Spécialisation dans les technologies web modernes et l'optimisation de l'expérience utilisateur.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="contact" class="section-padding">
+            <div class="section-header">
+                <h2>Parlons de votre projet</h2>
+                <p style="color: var(--text-dim);">Réponse garantie sous 24h.</p>
+            </div>
+            
+            <div class="contact-container">
+                <form id="contact-form" action="https://formspree.io/f/xdaaepqw" method="POST">
+                    <div class="form-grid">
+                        <div class="form-group">
+                            <label>Nom</label>
+                            <input type="text" name="name" placeholder="Votre nom" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" name="email" placeholder="votre@email.com" required>
+                        </div>
+                    </div>
+                    <div class="form-group" style="margin-bottom: 25px;">
+                        <label>Message</label>
+                        <textarea name="message" rows="5" placeholder="Décrivez votre besoin..." required></textarea>
+                    </div>
+                    <button type="submit" id="submit-button" class="btn-send" style="width: 100%;">
+                        <span>Envoyer le message</span>
+                        <i class="fas fa-paper-plane"></i>
+                    </button>
+                </form>
+                <div id="form-status"></div>
+            </div>
+        </section>
+    </main>
+
+    <a href="https://wa.me/2250104427006?text=Bonjour,%20je%20viens%20de%20voir%20votre%20portfolio..." class="whatsapp-btn" target="_blank">
+        <i class="fab fa-whatsapp"></i>
+    </a>
+
+    <footer>
+        <p>&copy; 2026 • Designé avec excellence • Aboussou Emmanuel</p>
+    </footer>
+
+    <script>
+        const form = document.getElementById("contact-form");
+        const status = document.getElementById("form-status");
+        const btn = document.getElementById("submit-button");
+
+        form.addEventListener("submit", async function(event) {
+            event.preventDefault();
+            btn.disabled = true;
+            btn.innerHTML = '<span>Envoi en cours...</span> <i class="fas fa-circle-notch fa-spin"></i>';
+            
+            const data = new FormData(event.target);
+            fetch(event.target.action, {
+                method: form.method,
+                body: data,
+                headers: { 'Accept': 'application/json' }
+            }).then(response => {
+                if (response.ok) {
+                    status.innerHTML = "✨ Merci ! Votre message a été envoyé avec succès.";
+                    status.className = "success";
+                    btn.innerHTML = '<span>Envoyé !</span> <i class="fas fa-check"></i>';
+                    btn.style.background = "var(--success)";
+                    form.reset();
+                } else {
+                    status.innerHTML = "❌ Erreur lors de l'envoi. Veuillez réessayer.";
+                    status.style.display = "block";
+                    btn.disabled = false;
+                    btn.innerHTML = '<span>Réessayer</span>';
+                }
+            }).catch(error => {
+                status.innerHTML = "❌ Problème de connexion.";
+                status.style.display = "block";
+                btn.disabled = false;
+            });
+        });
+    </script>
+
+</body>
+</html>
